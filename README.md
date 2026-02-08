@@ -1,13 +1,15 @@
-<<<<<<< HEAD
-# Todo Application - Phase IV: Local Kubernetes Deployment
+# Todo Application - Phase V: Advanced Cloud Deployment
 
-A containerized todo application with AI-powered natural language interface, deployed on Kubernetes using Docker and Helm. This application demonstrates modern cloud-native development with AI integration, featuring containerization best practices, declarative deployments, and AI-assisted DevOps workflows.
+A containerized todo application with AI-powered natural language interface, deployed on Kubernetes using Docker and Helm. This application demonstrates modern cloud-native development with AI integration, featuring advanced capabilities like recurring tasks, due dates & reminders, event-driven architecture with Kafka, and Dapr for distributed application runtime.
 
 ## Features
 
 - **AI-Powered Natural Language Interface**: Manage todos using conversational commands like "Add a task to buy groceries" or "Show me all pending tasks"
 - **MCP Server Architecture**: Model Context Protocol server with standardized tools for task operations
 - **Conversational Context Management**: Maintains conversation history and context across interactions
+- **Advanced Task Features**: Recurring tasks with customizable patterns and due dates with reminder notifications
+- **Event-Driven Architecture**: Kafka-powered messaging for scalable and resilient task operations
+- **Dapr Integration**: Distributed Application Runtime for simplified microservice development with pub/sub, state management, and service invocation
 - **User Authentication**: Secure registration and login with JWT tokens using industry-standard practices
 - **Multi-User Support**: Each user has their own private tasks with complete data isolation
 - **CRUD Operations**: Create, read, update, and delete tasks through both traditional UI and AI commands
@@ -20,7 +22,9 @@ A containerized todo application with AI-powered natural language interface, dep
 - **Helm Chart Packaging**: Declarative Kubernetes deployments with configurable parameters
 - **Kubernetes Deployment**: Native Kubernetes deployments with health checks and resource management
 - **Minikube Support**: Local Kubernetes development and testing environment
-- **AI-Assisted DevOps**: Natural language Kubernetes operations with kubectl-ai and agent automation
+- **Cloud Deployment**: Production-ready deployment to DigitalOcean Kubernetes (DOKS), Google Cloud (GKE), or Azure (AKS)
+- **Monitoring & Logging**: Comprehensive monitoring with Prometheus and Grafana, centralized logging with ELK stack
+- **CI/CD Pipeline**: Automated deployment with GitHub Actions
 
 ## Tech Stack
 
@@ -183,17 +187,33 @@ The application provides comprehensive error handling:
 - Database operation errors
 - Network errors with fallbacks
 
-## Phase V: AI-Enhanced DevOps
+## Phase V: Advanced Cloud Deployment
 
-This project now includes advanced AI-assisted DevOps capabilities as part of Phase V:
+This project now includes advanced features and cloud deployment capabilities as part of Phase V:
 
-### AI DevOps Features
-- **AI Agent Automation**: Automated workflow management using Claude Qwen AI agents
-- **Natural Language Infrastructure**: Define and manage infrastructure using plain English
-- **Intelligent Monitoring**: AI-powered log analysis and anomaly detection
-- **Predictive Scaling**: AI-driven resource optimization and scaling decisions
-- **Automated Testing**: AI-generated test cases and automated test execution
-- **Smart Deployment**: Intelligent deployment strategies with AI-guided rollbacks
+### Advanced Feature Implementation
+- **Recurring Tasks**: Create tasks that repeat based on customizable patterns (daily, weekly, monthly, etc.)
+- **Due Dates & Reminders**: Assign due dates to tasks with automated reminder notifications
+- **Event-Driven Architecture**: Kafka-powered messaging system for scalable and resilient task operations
+- **Dapr Integration**: Distributed Application Runtime implementation with:
+  - Pub/Sub (publish/subscribe) for event-driven communication
+  - State management for distributed application state
+  - Service invocation for reliable inter-service communication
+  - Bindings for connecting to external systems (cron for reminders)
+  - Secrets management for secure configuration
+
+### Local Deployment to Minikube
+- **Kubernetes Deployment**: Complete Kubernetes manifests for all services
+- **Dapr on Minikube**: Full Dapr capabilities including pub/sub, state, bindings, secrets, and service invocation
+- **Local Development**: Easy setup for local testing and development
+
+### Cloud Deployment
+- **Production Platforms**: Deploy to DigitalOcean Kubernetes (DOKS), Google Cloud (GKE), or Azure (AKS)
+- **Dapr on Cloud**: Full Dapr capabilities in cloud environment
+- **Redpanda Cloud Kafka**: Managed Kafka service for reliable event streaming
+- **CI/CD Pipeline**: Automated deployment with GitHub Actions
+- **Monitoring & Logging**: Prometheus, Grafana, and ELK stack for observability
+- **Security**: Production-grade security configurations
 
 ### Deployment Commands
 ```bash
