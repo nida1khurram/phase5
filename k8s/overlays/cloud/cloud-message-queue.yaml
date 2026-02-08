@@ -1,0 +1,26 @@
+# This file represents cloud-managed message queue service
+# In a real deployment, this would connect to a managed Kafka service
+# like Amazon MSK, Google Cloud Pub/Sub, or Azure Event Hubs
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-message-queue
+  annotations:
+    # This would be replaced with actual cloud provider annotations
+    # For example, to connect to a managed Kafka/Message Queue service
+spec:
+  type: ExternalName
+  externalName: your-cloud-kafka-host.region.cloudprovider.com
+  ports:
+  - port: 9092
+---
+apiVersion: v1
+kind: Endpoint
+metadata:
+  name: cloud-message-queue
+subsets:
+- addresses:
+  - ip: 0.0.0.0  # Placeholder - would be actual IP of managed MQ
+  ports:
+  - port: 9092

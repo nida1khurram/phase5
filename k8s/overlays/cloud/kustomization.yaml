@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+bases:
+- ../../base
+
+patchesStrategicMerge:
+- cloud-patch.yaml
+
+configMapGenerator:
+- name: cloud-config
+  literals:
+  - ENVIRONMENT=production
+  - DEBUG=false
+  - LOG_LEVEL=info
+
+secretGenerator:
+- name: db-secret
+  literals:
+  - url=$(DATABASE_URL)
+  type: Opaque
+- name: redis-secret
+  literals:
+  - password=$(REDIS_PASSWORD)
+  - url=$(REDIS_URL)
+  type: Opaque
+- name: openai-secret
+  literals:
+  - api-key=$(OPENAI_API_KEY)
+  type: Opaque
+- name: kafka-secret
+  literals:
+  - brokers=$(KAFKA_BROKERS)
+  - username=$(KAFKA_USERNAME)
+  - password=$(KAFKA_PASSWORD)
+  type: Opaque
+
+resources:
+- cloud-db-service.yaml
+- cloud-message-queue.yaml

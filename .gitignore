@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+*.log
+tmp*/
+.claude-code-router/
+.next/
+frontend/.next/
+backend/__pycache__/
+*.db
+*.db-shm
+*.db-wal
+llm_history/

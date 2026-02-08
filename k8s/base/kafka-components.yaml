@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-producer-test
+  labels:
+    app: kafka-producer-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-producer-test
+  template:
+    metadata:
+      labels:
+        app: kafka-producer-test
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "kafka-producer"
+        dapr.io/config: "app-config"
+    spec:
+      containers:
+      - name: kafka-producer
+        image: busybox
+        command: ['sh', '-c', 'echo "Kafka producer placeholder"; sleep 3600']
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-consumer-test
+  labels:
+    app: kafka-consumer-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-consumer-test
+  template:
+    metadata:
+      labels:
+        app: kafka-consumer-test
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: "kafka-consumer"
+        dapr.io/config: "app-config"
+    spec:
+      containers:
+      - name: kafka-consumer
+        image: busybox
+        command: ['sh', '-c', 'echo "Kafka consumer placeholder"; sleep 3600']
